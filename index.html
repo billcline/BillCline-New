@@ -7,6 +7,42 @@
     <title>Bill Cline - Trading, Capital Markets, and Global Consulting Innovator & Author</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://unpkg.com/lucide@latest/dist/umd/lucide.js">
+    <style>
+        .book-flip-card {
+            perspective: 1200px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .book-flip-card:focus-visible {
+            outline: 3px solid #60a5fa;
+            outline-offset: 6px;
+            border-radius: 4px;
+        }
+
+        .book-flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .book-flip-card.is-flipped .book-flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .book-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .book-face-back {
+            transform: rotateY(180deg);
+        }
+    </style>
 </head>
 
 <body class="min-h-screen bg-slate-50 font-sans text-slate-800">
@@ -113,44 +149,42 @@
     <!-- About / Bio Section -->
     <section id="about" class="py-24 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
-                <div class="relative mb-12 lg:mb-0">
+            <div class="md:grid md:grid-cols-2 md:gap-10 lg:gap-16 items-center">
+                <div class="relative mb-10 md:mb-0 w-full max-w-sm sm:max-w-md md:max-w-none mx-auto">
                     <div class="aspect-[4/5] bg-slate-200 rounded-lg overflow-hidden shadow-2xl relative">
                         <div
                             class="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-slate-700 to-slate-900 text-white">
                             <img src="images/wfc.jpg" alt="Bill Cline Professional Headshot"
-                                class="w-full h-full object-cover rounded-lg">
+                                class="w-full h-full object-cover object-top rounded-lg">
                         </div>
                     </div>
-                    <div class="absolute -bottom-6 -right-6 w-48 h-48 bg-blue-50 rounded-full -z-10"></div>
-                    <div class="absolute -top-6 -left-6 w-32 h-32 bg-slate-100 rounded-full -z-10"></div>
+                    <div class="hidden sm:block absolute -bottom-6 -right-6 w-36 lg:w-48 h-36 lg:h-48 bg-blue-50 rounded-full -z-10"></div>
+                    <div class="hidden sm:block absolute -top-6 -left-6 w-24 lg:w-32 h-24 lg:h-32 bg-slate-100 rounded-full -z-10"></div>
                 </div>
 
                 <div>
-                    </h2>
                     <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-6">A History of Innovation in Trading
-                        Systems, Real-time Data, Exchanges, Managed Services, and Intelligent Automation</h2>
+                        Systems, Real-time Data, Exchanges, Managed Services, and AI-Enabled Intelligent Automation</h2>
                     <div class="h-1 w-20 bg-blue-600 mb-8"></div>
                     <div class="prose prose-lg text-slate-600 space-y-6">
                         <p>
                             With a career spanning 4 decades in the high-stakes financial industry, Bill Cline brings a
-                            rare combination of innovation, executive leadership, strategy, and deep industry insights.
+                            rare combination of innovation, executive leadership, strategy, technology, and deep industry insights.
                             He
-                            pioneered many advances in trading and market data distribution systems, global managed
-                            services, and AI-enabled software process automation.
+                            pioneered many advances in trading systems, market data, real-time infrastructure, global outsourcing and managed
+                            services, and intelligent process automation.
                         </p>
                         <p>
-                            As an independent consultant, Bill advises organizations on strategy, operations, major
-                            projects, acquisitions, and innovation with a unique blend of IT, capital markets, and
-                            outsourcing
-                            expertise.
+                            As an independent consultant, Bill advises executives and boards on strategy, technology, operations, major
+                            projects, and innovation initiatives with a unique blend of IT, capital markets, and
+                            consulting expertise.
                         </p>
                         <p>
-                            Bill is also an experienced media commentator, providing sharp analysis and insights into
+                            Bill is an experienced media commentator, providing sharp analysis and insights into
                             IT and financial industry trends and state-of-the-art technologies. His new book, <em>Tales
                                 From Wall
                                 Street</em>, has been
-                            praised for its authentic portrayal of the digital transformation of Wall Street and the
+                            praised for its authentic portrayal of the market disruption and digital transformation of Wall Street and the
                             golden age of big consulting.
                         </p>
                     </div>
@@ -202,9 +236,26 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="lg:flex items-center gap-16">
-                <div class="flex-shrink-0 mb-10 lg:mb-0 transform hover:scale-105 transition-transform duration-500">
-                    <img src="images/cover.jpg" alt="Tales From Wall Street Book Cover"
-                        class="w-64 md:w-80 h-96 md:h-[30rem] object-cover shadow-[20px_20px_0px_0px_rgba(255,255,255,0.1)] border-l-8 border-slate-300">
+                <div class="flex-shrink-0 mb-10 lg:mb-0 flex flex-col items-center gap-5">
+                    <div class="book-flip-card w-64 md:w-80 aspect-[1686/2368]" role="button" tabindex="0"
+                        aria-label="Flip book cover to view back cover">
+                        <div class="book-flip-inner">
+                            <div
+                                class="book-face shadow-[20px_20px_0px_0px_rgba(255,255,255,0.1)] border-l-8 border-slate-300">
+                                <img src="images/cover.jpg" alt="Tales From Wall Street Front Book Cover"
+                                    class="w-full h-full object-cover">
+                            </div>
+                            <div
+                                class="book-face book-face-back shadow-[20px_20px_0px_0px_rgba(255,255,255,0.1)] border-r-8 border-slate-300">
+                                <img src="images/cover_back.jpg" alt="Tales From Wall Street Back Book Cover"
+                                    class="w-full h-full object-cover" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" id="cover-toggle-btn" aria-pressed="false"
+                        class="px-5 py-2 text-xs font-bold uppercase tracking-wider text-slate-200 border border-slate-500 rounded-md hover:border-white hover:text-white transition-colors">
+                        View Back Cover
+                    </button>
                 </div>
 
                 <div class="lg:max-w-2xl">
@@ -217,15 +268,13 @@
                         </svg>
                         <span>Available Soon</span>
                     </div>
-                    <h2 class="text-4xl md:text-5xl font-bold mb-6">A Wild Ride Leading Innovation and Digital
-                        Transformation of Wall Street, Exchanges, and Intelligent Automation</h2>
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6">A Wild Ride Leading Innovation and Digital Transformation of Wall Street, Exchanges, and Intelligent Automation</h2>
                     <p class="text-lg text-slate-300 mb-8 leading-relaxed">
                         In <em>Tales From Wall Street</em>, Bill Cline pulls back the curtain on the high-octane world
                         of Wall Street trading and the ecosystem around it. Combining memoir with sharp industry
                         analysis, Cline offers readers an inside look at high-stakes bets on the future of trading
-                        systems, data, exchanges, global professional services, and AI-enabled process automation while
-                        sharing lessons on leadership and
-                        innovation.
+                        systems, real-time data, exchanges, global professional services, and AI-enabled process automation while
+                        sharing lessons on leadership, innovation, and the AI revolution.
                     </p>
 
                     <div class="flex flex-col sm:flex-row gap-4">
@@ -318,10 +367,7 @@
             </div>
             <div class="space-y-8 text-left max-w-2xl mx-auto">
                 <p class="text-slate-600 leading-relaxed">
-                    Former professional musician, trader, trading system & real-time data entrepreneur, and managing
-                    partner at global consulting firms
-                    Andersen Consulting, Accenture and KPMG, Bill has a 40 year history of product, IT, data,
-                    professional services, global outsourcing, and AI-enabled intelligent automation innovations.
+                    Former musician, trader, entrepreneur, and global consulting managing partner, Bill Cline was a leader in the digital transformation of Wall Street and capital markets. He pioneered product and service innovations in trading systems, real-time data, electronic exchanges, global outsourcing and managed services, and AI-enabled intelligent automation. Bill lived through wild times in the fast lane of Wall Street and survived 9/11 only through a highly improbable twist of fate. He had an insider’s view as a managing partner into the intrigue and strategies leading to Andersen Consulting’s separation from Arthur Andersen, its global rebranding as Accenture in under 150 days, and the blockbuster Accenture IPO.
                 </p>
                 <img src="https://talesfromwallstreet.com/images/younger-600.webp" alt="Bill Cline - Earlier Years"
                     class="w-full rounded-lg shadow-lg">
@@ -411,6 +457,35 @@
         });
 
         document.getElementById('year').textContent = new Date().getFullYear();
+
+        const bookFlipCard = document.querySelector('.book-flip-card');
+        const coverToggleBtn = document.getElementById('cover-toggle-btn');
+
+        if (bookFlipCard) {
+            const toggleBookCover = () => {
+                const isFlipped = bookFlipCard.classList.toggle('is-flipped');
+                if (coverToggleBtn) {
+                    coverToggleBtn.textContent = isFlipped ? 'View Front Cover' : 'View Back Cover';
+                    coverToggleBtn.setAttribute('aria-pressed', String(isFlipped));
+                }
+                bookFlipCard.setAttribute(
+                    'aria-label',
+                    isFlipped ? 'Flip book cover to view front cover' : 'Flip book cover to view back cover'
+                );
+            };
+
+            bookFlipCard.addEventListener('click', toggleBookCover);
+            bookFlipCard.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleBookCover();
+                }
+            });
+
+            if (coverToggleBtn) {
+                coverToggleBtn.addEventListener('click', toggleBookCover);
+            }
+        }
     </script>
 </body>
 
